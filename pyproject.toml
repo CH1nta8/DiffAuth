@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "diffauth"
+version = "0.1.0"
+description = "Differential authorization tester: finds IDOR/BOLA by replaying requests under another user's session"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Chintan Pedhadiya" }]
+keywords = ["idor", "bola", "appsec", "bug-bounty", "access-control", "security"]
+
+[project.scripts]
+diffauth = "diffauth.cli:main"
+
+[tool.setuptools]
+packages = ["diffauth"]
