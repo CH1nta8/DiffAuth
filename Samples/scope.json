@@ -1,0 +1,10 @@
+{
+  "base_url": "http://127.0.0.1:8765",
+  "allowed_hosts": ["127.0.0.1", "localhost"],
+  "allow_private_ips": true,
+  "max_requests_per_second": 5,
+  "sessions": {
+    "alice": { "cookies": { "session": "alice-session-token" } },
+    "bob":   { "cookies": { "session": "bob-session-token" } }
+  }
+}

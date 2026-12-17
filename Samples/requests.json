@@ -1,0 +1,12 @@
+{
+  "requests": [
+    { "id": "order-1001", "method": "GET", "path": "/api/orders/1001", "owner": "alice",
+      "note": "Alice views her own order (vulnerable endpoint)" },
+    { "id": "order-1002", "method": "GET", "path": "/api/orders/1002", "owner": "alice",
+      "note": "Alice views her other order (vulnerable endpoint)" },
+    { "id": "secure-order-1001", "method": "GET", "path": "/api/secure-orders/1001", "owner": "alice",
+      "note": "Alice views her order via the FIXED endpoint (control case: should be safe)" },
+    { "id": "profile-alice", "method": "GET", "path": "/api/profile/alice", "owner": "alice",
+      "note": "Alice views her own profile (vulnerable endpoint)" }
+  ]
+}

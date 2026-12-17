@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DiffAuth report</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--card:#f4f4f6;--line:#dcdce0;--muted:#666}
+@media (prefers-color-scheme: dark){:root{--bg:#16161a;--fg:#ececf0;--card:#222228;--line:#34343c;--muted:#9a9aa5}}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--fg);margin:0;padding:24px;max-width:960px;margin:auto}
+h1{margin:0 0 4px} .muted{color:var(--muted);font-size:14px}
+.cards{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:110px}
+.card b{display:block;font-size:26px}
+.req{border:1px solid var(--line);border-left-width:6px;border-radius:8px;padding:10px 14px;margin:10px 0;background:var(--card)}
+.vulnerable{border-left-color:#c0182b} .inconclusive{border-left-color:#d9a400}
+.safe{border-left-color:#2a8fb0} .skipped{border-left-color:#888}
+.tag{font-weight:700;text-transform:uppercase;font-size:12px}
+code{background:var(--bg);padding:2px 5px;border-radius:4px;word-break:break-word}
+.finding{margin:6px 0 6px 10px;padding:6px 10px;border-left:3px solid var(--line)}
+</style></head><body>
+<h1>DiffAuth report</h1>
+<div class="muted">Target: http://127.0.0.1:8765 &middot; Generated 2026-12-16T12:10:01+00:00</div>
+<div class="cards">
+<div class="card"><span class="muted">Vulnerable</span><b>3</b></div>
+<div class="card"><span class="muted">Inconclusive</span><b>0</b></div>
+<div class="card"><span class="muted">Safe</span><b>1</b></div>
+<div class="card"><span class="muted">Skipped</span><b>0</b></div>
+</div>
+<h2>Requests</h2>
+<div class="req vulnerable"><span class="tag">vulnerable</span> order-1001 &middot; GET <code>/api/orders/1001</code> &middot; owner: alice<br><span class="muted">Alice views her own order (vulnerable endpoint)</span><div class="finding"><b>HIGH</b> DA-001 vs bob: Broken object-level authorization (IDOR/BOLA)<br><span class="muted">Evidence:</span> <code>owner(alice)=200/50b, bob=200/50b (sizes match within 25%)</code><br><span class="muted">Fix:</span> Verify server-side that the authenticated user owns or is permitted to access this specific object id, not just that they are logged in.</div></div>
+<div class="req vulnerable"><span class="tag">vulnerable</span> order-1002 &middot; GET <code>/api/orders/1002</code> &middot; owner: alice<br><span class="muted">Alice views her other order (vulnerable endpoint)</span><div class="finding"><b>HIGH</b> DA-001 vs bob: Broken object-level authorization (IDOR/BOLA)<br><span class="muted">Evidence:</span> <code>owner(alice)=200/51b, bob=200/51b (sizes match within 25%)</code><br><span class="muted">Fix:</span> Verify server-side that the authenticated user owns or is permitted to access this specific object id, not just that they are logged in.</div></div>
+<div class="req safe"><span class="tag">safe</span> secure-order-1001 &middot; GET <code>/api/secure-orders/1001</code> &middot; owner: alice<br><span class="muted">Alice views her order via the FIXED endpoint (control case: should be safe)</span></div>
+<div class="req vulnerable"><span class="tag">vulnerable</span> profile-alice &middot; GET <code>/api/profile/alice</code> &middot; owner: alice<br><span class="muted">Alice views her own profile (vulnerable endpoint)</span><div class="finding"><b>HIGH</b> DA-001 vs bob: Broken object-level authorization (IDOR/BOLA)<br><span class="muted">Evidence:</span> <code>owner(alice)=200/52b, bob=200/52b (sizes match within 25%)</code><br><span class="muted">Fix:</span> Verify server-side that the authenticated user owns or is permitted to access this specific object id, not just that they are logged in.</div></div>
+<p class="muted">Differential testing based on response status and size only. Always verify
+manually before reporting a vulnerability.</p>
+</body></html>
